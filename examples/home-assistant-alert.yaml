@@ -1,0 +1,20 @@
+# Home Assistant automation: warns when a remote site stays unreachable through the tunnel.
+# Needs the Ping integration pointed at a device of the remote network.
+# Replace binary_sensor.remote_site and notify.mobile_app_my_phone with yours.
+alias: Remote site tunnel down
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.remote_site
+    to: "off"
+    for:
+      minutes: 10
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      title: Tunnel down
+      message: |-
+        The remote site has not answered for 10 minutes (tunnel, Internet or power).
+
+        If power and Internet are back, the router has probably rebooted. From its local network, run:
+        ssh -p 22 admin@192.168.50.1 "sh /jffs/ts/ts.sh start"
+mode: single

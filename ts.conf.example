@@ -1,0 +1,19 @@
+# Copy to ts.conf and adapt. ts.conf and state stay on the router: never publish them.
+
+# Name of this node in your tailnet.
+TS_HOSTNAME="asus-router"
+
+# Networks to share, comma separated. Leave empty to reach the router only.
+# If the same range already exists elsewhere, use a 4via6 route instead:
+# https://tailscale.com/kb/1201/4via6-subnets
+TS_ROUTES="192.168.50.0/24"
+
+# Optional tags, for example "tag:remote-site". The tag must exist in your policy file.
+TS_TAGS=""
+
+# Optional extra arguments for "tailscale up".
+TS_EXTRA_ARGS=""
+
+# Safety limits, in kB of available memory.
+MIN_START_KB=130000     # refuse to start below this
+MIN_RUN_KB=60000        # stop below this

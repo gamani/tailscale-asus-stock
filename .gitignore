@@ -1,0 +1,7 @@
+# Private or generated: never commit
+ts.conf
+state
+*.state
+*.log
+ts.gz
+build/
